@@ -159,6 +159,9 @@ dialog::backdrop{background:color-mix(in srgb,var(--bg) 25%,transparent);-webkit
 .dslides>img,.dslides>.dvid video{object-fit:cover}
 /* 아이폰 사파리가 영상 가장자리에 1px 배경색 선을 그리는 문제 → 영상을 살짝 키우고 바깥을 잘라 숨김 */
 .dvid{overflow:hidden}
+.dsnd{position:absolute;top:10px;right:10px;z-index:2;width:28px;height:28px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;
+  background:rgba(255,255,255,.42);color:#111;cursor:pointer;opacity:.75;transition:opacity .15s,background .15s}
+.dsnd:hover,.dsnd[aria-pressed="true"]{opacity:1}
 .dvid video{transform:scale(1.012);transform-origin:50% 50%}
 .dslides>.dvid:not(.on),.dslides>.dgal:not(.on){pointer-events:none}
 .dslides>img.on,.dslides>.dvid.on,.dslides>.dgal.on{opacity:1}
@@ -194,6 +197,7 @@ dialog::backdrop{background:color-mix(in srgb,var(--bg) 25%,transparent);-webkit
   .dslides>.dgal,.dslides>.dgal:not(.on){pointer-events:auto}
   .dgal-in{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
   .dslides .dvid{position:relative;pointer-events:auto}
+  .dsnd{pointer-events:auto}
   .dvid video{height:auto}
   .dfoot{display:flex;justify-content:space-between;align-items:center;position:fixed;left:0;right:0;z-index:6;bottom:calc(max(9px,env(safe-area-inset-bottom,0px)) + 9px + var(--fs)*1.2 + 5px);padding:0 5px;font-size:max(13px,var(--fs));pointer-events:none}
   .dfoot a{pointer-events:auto}

@@ -11,7 +11,7 @@ function revealStack(){if(stackStart===null)stackStart=performance.now()}
   /* 도입부: 흰 화면에 로고 원본이 서서히 나타나고, 아무 곳이나 클릭하면 바로 입장 */
   const wrap=document.getElementById('intro'),cv=document.getElementById('introCanvas');
   const h0=location.hash.slice(1);
-  if(h0&&h0!=='top'){wrap.remove();revealStack();return}
+  if(h0&&h0!=='home'&&h0!=='top'){wrap.remove();revealStack();return}
   const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const x=cv.getContext('2d');
   let W=0,H=0,box=null,state='idle',t0=0,raf=0;
@@ -52,7 +52,7 @@ const projects = [
    desc:"프로젝트 설명을 입력하세요." /* 이전 설명(나중에 다시 쓸 때): Made while working as an assistant at @pieceswork. Nuflaat is a butter &amp; bread cracker brand. The image sets a doll-like figure atop an oversized cupcake, crackers served on a giant spoon and fork — sweet, playful and a little surreal. */, c:["#e9dfcc", "#3b2b22"], motif:"rows"},
   {id:"narrative-of-layer", title:"NARRATIVE OF LAYER", year:"Fall 2025", client:"Self-initiated", cat:"", role:"Art direction, Visual identity", scope:"Full brand design", sub:"Editorial design", category:"Personal", slides:["./images/narrative-of-layer-1.jpg", "./images/narrative-of-layer-2.jpg", "./images/narrative-of-layer-3.jpg"], img:"./images/narrative-of-layer.jpg?v=4", crack:"./images/narrative-of-layer-crack.jpg",
    desc:"프로젝트 설명을 입력하세요.", c:["#c9cfdb", "#2e3442"], motif:"stack"},
-  {id:"oclyn", title:"OCLYN", year:"Winter 2026", client:"Self-initiated", cat:"", role:"Art direction, Visual identity", scope:"Full brand design", sub:"Editorial design", category:"Personal", slides:["./images/oclyn-1.jpg?v=3","./images/oclyn-2.mp4?v=7","./images/oclyn-research.jpg?v=2","./images/oclyn-3b.jpg?v=4","./images/oclyn-4.jpg?v=11","./images/oclyn-4b.jpg?v=3","./images/oclyn-5.jpg?v=7","./images/oclyn-6.jpg?v=7","./images/oclyn-7.jpg?v=7","./images/oclyn-8.jpg?v=7","./images/oclyn-9.jpg?v=9","./images/oclyn-10.mp4?v=10","./images/oclyn-11.jpg?v=3"], img:"./images/oclyn.jpg?v=3", crack:"./images/oclyn-crack.jpg?v=2",
+  {id:"oclyn", soundBtn:12 /* 소리 버튼 달 슬라이드 번호(0부터): 앱 소개 영상 */, title:"OCLYN", year:"Winter 2026", client:"Self-initiated", cat:"", role:"Art direction, Visual identity", scope:"Full brand design", sub:"Editorial design", category:"Personal", slides:["./images/oclyn-1.jpg?v=3","./images/oclyn-2.mp4?v=7","./images/oclyn-research.jpg?v=2","./images/oclyn-3b.jpg?v=4","./images/oclyn-3.mp4?v=5","./images/oclyn-4.jpg?v=11","./images/oclyn-4b.jpg?v=3","./images/oclyn-5.jpg?v=7","./images/oclyn-6.jpg?v=7","./images/oclyn-7.jpg?v=7","./images/oclyn-8.jpg?v=7","./images/oclyn-9.jpg?v=9","./images/oclyn-appintro.mp4?v=2","./images/oclyn-10.mp4?v=10","./images/oclyn-app.mp4","./images/oclyn-11.jpg?v=3"], img:"./images/oclyn.jpg?v=3", crack:"./images/oclyn-crack.jpg?v=2",
    desc:"프로젝트 설명을 입력하세요.", c:["#f2f2f2", "#1a1a1a"], motif:"wave"},
   {id:"interwoven-time", ongoing:true, title:"INTERWOVEN TIME", year:"Winter 2025", client:"Self-initiated", cat:"", role:"Art direction, Visual identity", scope:"Full brand design", sub:"Editorial design", category:"Personal", slides:[], img:"./images/interwoven-time.jpg",
    desc:"프로젝트 설명을 입력하세요.", c:["#eef1e6", "#4a4a55"], motif:"disc"},
@@ -118,7 +118,7 @@ const arts=[],thumbs=[],crackArts=[];
 const $=s=>document.querySelector(s);
 const sheet=$('#indexSheet'),detail=$('#detail'),info=$('#info'),tip=$('#tip');
 const panel={get open(){return !detail.hidden},close(){detail.querySelectorAll('video').forEach(v=>stopVid(v));detail.hidden=true;document.body.classList.remove('is-detail')}};
-let lastList='top',slideAt=0,slideN=1;
+let lastList='home',slideAt=0,slideN=1;
 function buildIndex(){
   sheet.innerHTML=`<div class="igrid">${projects.map(p=>`<button class="icard" data-id="${p.id}"><div class="iglass"><canvas></canvas><img alt=""></div><div class="icap"><span>${p.title}</span><span>(${p.year})</span></div></button>`).join('')}</div>`;
 }
@@ -140,7 +140,7 @@ sheet.addEventListener('click',e=>{const r=e.target.closest('.icard');if(!r)retu
     const ca=crackArts[projects.indexOf(p)],ov=document.createElement(ca?'canvas':'img');ov.className='crack-ov';if(ca){ov.width=ca.width;ov.height=ca.height;ov.getContext('2d').drawImage(ca,0,0)}else ov.src=p.crack;g.appendChild(ov);r.classList.add('shatter');
     if(p.ongoing)ongoAt(g);else setTimeout(()=>{location.hash=r.dataset.id},620);setTimeout(()=>{ov.remove();r.classList.remove('shatter')},1300);return}
   location.hash=r.dataset.id});
-document.querySelector('.views').addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(!b)return;location.hash=b.dataset.view==='index'?'index':'top'});
+document.querySelector('.views').addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(!b)return;location.hash=b.dataset.view==='index'?'index':'home'});
 function setView(v){document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===v));sheet.hidden=v!=='index';document.body.classList.toggle('is-index',v==='index');if(v==='index'&&drawThumbs)requestAnimationFrame(drawThumbs)}
 
 function openProject(id){
@@ -155,7 +155,7 @@ function openProject(id){
   </div>
   <div class="dstage${infoOpen?' open':''}">
   <div class="dside"><button class="dtog" type="button" aria-expanded="${infoOpen}">${infoOpen?'− INFO':'+ INFO'}</button><div class="dinfo"><div class="dname">${p.title}</div>${rows.map(x=>`<div class="drow"><div class="dlab">${x[0]}</div><div>${x[1]}</div></div>`).join('')}${isPh(p.desc)?'':`<p class="ddesc">${p.desc}</p>`}</div></div>
-  <div class="dshow${slides.length>1?' multi':''}"><div class="dslides">${slides.map((s,k)=>s&&s.gallery?`<div class="dgal${k?'':' on'}"><div class="dgal-in">${s.gallery.map((g,j)=>`<button class="dgi" type="button" data-j="${j}" aria-label="${p.title} ${j+1} 크게 보기"><img loading="lazy" draggable="false" src="${g}" alt=""></button>`).join('')}</div></div>`:/\.(mp4|webm|mov)($|\?)|^data:video/i.test(s)?`<div class="dvid${k?'':' on'}"><video src="${s}" muted loop playsinline preload="auto" aria-label="${p.title} ${k+1}"></video></div>`:`<img draggable="false" src="${s}" alt="${p.title} ${k+1}"${k?'':' class="on"'}>`).join('')}</div>
+  <div class="dshow${slides.length>1?' multi':''}"><div class="dslides">${slides.map((s,k)=>s&&s.gallery?`<div class="dgal${k?'':' on'}"><div class="dgal-in">${s.gallery.map((g,j)=>`<button class="dgi" type="button" data-j="${j}" aria-label="${p.title} ${j+1} 크게 보기"><img loading="lazy" draggable="false" src="${g}" alt=""></button>`).join('')}</div></div>`:/\.(mp4|webm|mov)($|\?)|^data:video/i.test(s)?`<div class="dvid${k?'':' on'}"><video src="${s}" muted loop playsinline preload="auto"${p.soundBtn===k?' data-tog':''} aria-label="${p.title} ${k+1}"></video>${p.soundBtn===k?SND_BTN:''}</div>`:`<img draggable="false" src="${s}" alt="${p.title} ${k+1}"${k?'':' class="on"'}>`).join('')}</div>
     </div>
   </div>
   <div class="dfoot"><span></span><a href="#${pv.id}" aria-label="Previous Project"><svg class="arr" viewBox="0 0 523.38 65.46" aria-hidden="true"><line x1="523.38" y1="32.73" x2="183.72" y2="32.73" stroke="currentColor" stroke-width="10.91"/><path fill="currentColor" d="M36.54,29.52C10.68,31,.11,31.72,0,32.73c.11,1.01,10.7,1.4,36.54,3.21,127.37,8.91,147.18,29.52,147.18,29.52V0s-19.41,22.23-147.18,29.52Z"/></svg></a><a href="#${nx.id}" aria-label="Next Project"><svg class="arr" viewBox="0 0 523.38 65.46" aria-hidden="true"><line y1="32.73" x2="339.66" y2="32.73" stroke="currentColor" stroke-width="10.91"/><path fill="currentColor" d="M486.84,29.52c25.86,1.48,36.43,2.2,36.54,3.21-.11,1.01-10.7,1.4-36.54,3.21-127.37,8.91-147.18,29.52-147.18,29.52V0s19.41,22.23,147.18,29.52Z"/></svg></a></div>`;
@@ -203,15 +203,20 @@ function primeAudio(){
 /* 사이트 어디든 처음 터치/클릭하는 순간 오디오 경로를 준비 (아이폰은 터치 안에서만 허용) */
 ['pointerdown','touchend','click','keydown'].forEach(t=>addEventListener(t,primeAudio,{capture:true,passive:true}));
 function setVol(v){
-  if(!NEED_GAIN){v.volume=VOL;return}
+  if(!NEED_GAIN){v.volume=volOf(v);return}
   if(v._g||!actx)return;
-  try{const src=actx.createMediaElementSource(v),g=actx.createGain();g.gain.value=VOL;src.connect(g);g.connect(actx.destination);v._g=g}catch(e){}
+  try{const src=actx.createMediaElementSource(v),g=actx.createGain();g.gain.value=volOf(v);src.connect(g);g.connect(actx.destination);v._g=g}catch(e){}
 }
 const canSound=v=>!NEED_GAIN||!!(v._g&&actx);
+/* 소리 버튼 달린 영상: 자동으로는 무음, 오른쪽 위 버튼으로 켤 때만 소리 (볼륨 TOG_VOL) */
+const TOG_VOL=.5,isTog=v=>v.hasAttribute('data-tog'),volOf=v=>isTog(v)?(v._on?TOG_VOL:0):VOL;
+const SND_ICO_OFF='<svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M2.5 6h2.2L8 3.2v9.6L4.7 10H2.5z" fill="currentColor"/><path d="M10.5 6l3.5 4M14 6l-3.5 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" fill="none"/></svg>';
+const SND_ICO_ON='<svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M2.5 6h2.2L8 3.2v9.6L4.7 10H2.5z" fill="currentColor"/><path d="M10.4 5.6a3.2 3.2 0 0 1 0 4.8M12.3 3.9a5.6 5.6 0 0 1 0 8.2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" fill="none"/></svg>';
+const SND_BTN=`<button class="dsnd" type="button" aria-pressed="false" aria-label="소리 켜기">${SND_ICO_OFF}</button>`;
 const CREDIT_IDS=['nuflaat','blackpink-go','samsung-galaxy-unpacked'];
 const isMob=()=>matchMedia('(max-width:700px)').matches;
 /* 영상 소리 크기 = VOL × f (f: 0~1) */
-function vidLevel(v,f){f=Math.max(0,Math.min(1,f));const L=VOL*f;if(v._g)v._g.gain.value=L;else if(!NEED_GAIN)v.volume=L}
+function vidLevel(v,f){f=Math.max(0,Math.min(1,f));const L=volOf(v)*f;if(v._g)v._g.gain.value=L;else if(!NEED_GAIN)v.volume=L}
 /* 모바일: 스크롤로 영상이 화면 밖으로 나갈수록 소리가 점점 작아짐 (영상은 계속 재생) */
 function mobVolumes(){
   if(!isMob()||detail.hidden)return;const H=innerHeight;let best=null,bf=0;const vs=[...detail.querySelectorAll('.dslides video')];
@@ -232,7 +237,7 @@ function keepLoop(v){
 }
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)detail.querySelectorAll('.dslides video').forEach(v=>{if(v._want&&v.paused)v.play().catch(()=>{})})});
 function playVid(v,withSound){
-  v._want=true;keepLoop(v);
+  v._want=true;keepLoop(v);if(isTog(v))withSound=withSound&&!!v._on;
   primeAudio();setVol(v);if(isMob())mobVolumes();
   if(withSound&&!canSound(v)){withSound=false;armUnmute()}
   v.muted=!withSound;
@@ -244,7 +249,7 @@ function armUnmute(){
   const on=()=>{unmuteArmed=false;['pointerdown','touchend','keydown'].forEach(t=>removeEventListener(t,on,true));
     primeAudio();if(detail.hidden)return;
     detail.querySelectorAll('.dslides video').forEach(v=>{const s=v.closest('.dvid');if(s&&(s.classList.contains('on')||isMob())){
-      setVol(v);if(!canSound(v))return;if(isMob())mobVolumes();v.muted=false;v.play().catch(()=>{v.muted=true})}})};
+      setVol(v);if(!canSound(v)||(isTog(v)&&!v._on))return;if(isMob())mobVolumes();v.muted=false;v.play().catch(()=>{v.muted=true})}})};
   ['pointerdown','touchend','keydown'].forEach(t=>addEventListener(t,on,true));
 }
 function sizeShow(){
@@ -284,6 +289,13 @@ lb.addEventListener('click',lbClose);
 addEventListener('keydown',e=>{if(lb.hidden)return;e.stopImmediatePropagation();e.preventDefault();
   if(e.key==='Escape')lbClose();else if(e.key==='ArrowRight')lbShow(lbAt+1);else if(e.key==='ArrowLeft')lbShow(lbAt-1)},true);
 detail.addEventListener('click',e=>{
+  const sb=e.target.closest('.dsnd');
+  if(sb){e.stopPropagation();const v=sb.parentNode.querySelector('video');v._on=!v._on;
+    sb.setAttribute('aria-pressed',v._on);sb.setAttribute('aria-label',v._on?'소리 끄기':'소리 켜기');sb.innerHTML=v._on?SND_ICO_ON:SND_ICO_OFF;
+    primeAudio();setVol(v);
+    if(v._on){if(canSound(v)){v.muted=false;if(isMob())mobVolumes();else vidLevel(v,1);v.play().catch(()=>{})}}
+    else{vidLevel(v,0);v.muted=true}
+    return}
   const gi=e.target.closest('.dgi');
   if(gi){e.stopPropagation();const gal=gi.closest('.dgal');lbOpen([...gal.querySelectorAll('.dgi img')].map(i=>i.currentSrc||i.src),+gi.dataset.j);return}
   const sh=e.target.closest('.dshow');if(!sh||matchMedia('(max-width:700px)').matches)return;
@@ -294,16 +306,16 @@ detail.addEventListener('mousemove',e=>{
   sh.classList.toggle('left',e.clientX<r.left+r.width/2);
 });
 addEventListener('keydown',e=>{if(!panel.open)return;if(e.key==='ArrowRight')goSlide(1);if(e.key==='ArrowLeft')goSlide(-1);if(e.key==='Escape')location.hash=lastList});
-document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{location.hash='top'});
-[info].forEach(d=>d.addEventListener('close',()=>{const h=location.hash.slice(1);if(h&&h!=='top'&&h!=='index')history.replaceState(null,'','#top')}));
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{location.hash='home'});
+[info].forEach(d=>d.addEventListener('close',()=>{const h=location.hash.slice(1);if(h&&h!=='home'&&h!=='index')history.replaceState(null,'','#home')}));
 
 function route(){
   const h=location.hash.slice(1);
-  document.querySelectorAll('.nav a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+(h==='about'||h==='contact'?h:'top')));
+  document.querySelectorAll('.nav a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+(h==='about'||h==='contact'?h:'home')));
   if(projects.some(p=>p.id===h&&p.ongoing)){history.replaceState(null,'','#'+lastList);route();return}
   if(projects.some(p=>p.id===h)){openProject(h);return}
   if(panel.open)panel.close();
-  if(h==='index')lastList='index';else if(h===''||h==='top')lastList='top';
+  if(h==='index')lastList='index';else if(h===''||h==='home'||h==='top')lastList='home';
   if(h==='about'||h==='contact'){if(!info.open)info.showModal();document.getElementById(h).scrollIntoView({block:'start'});return}
   if(info.open)info.close();
   setView(h==='index'||document.documentElement.classList.contains('nogl')?'index':'stack');
@@ -435,6 +447,8 @@ function start3D(){
     renderer.setClearColor(bg);haze.set(bg).lerp(new THREE.Color('#e4e4e2'),.55);
   }
   size();addEventListener('resize',size);
+  /* 로고 누르면 항상 첫 프로젝트(ESCHATON)로. 스크롤 방향을 뒤집어서 페이지 맨 위가 아니라 posOf(0)으로 보냄 */
+  document.querySelector('.logo').addEventListener('click',e=>{e.preventDefault();if(location.hash.slice(1)!=='home')location.hash='home';requestAnimationFrame(()=>scrollTo(0,posOf(0)))});
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change',size);
 
   const HOVER=matchMedia('(hover: hover)');
